@@ -5,7 +5,7 @@
 resources:
   containers:
   - container: nodejs
-    image: node:16
+    image: node:22-bookworm
   - container: postgres
     image: postgres:10-alpine
     env:
