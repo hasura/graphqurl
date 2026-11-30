@@ -33,6 +33,7 @@ Made with :heart: by <a href="https://hasura.io">Hasura</a>
 - [Usage](#usage)
   * [CLI](#cli)
     + [Query](#query)
+    + [JSON variables](#json-variables)
     + [Auto-complete](#auto-complete)
     + [Subscription](#subscription)
     + [Export schema](#export-schema)
@@ -77,6 +78,23 @@ gq https://my-graphql-endpoint/graphql \
      -H 'Authorization: Bearer <token>' \
      -q 'query { table { column } }'
 ```
+
+#### JSON variables
+
+Use `--variablesJSON` to pass a JSON object containing your GraphQL variables.
+Each key matches a variable name without the `$` prefix. The outer single quotes
+in this Bash example preserve the JSON double quotes and the GraphQL `$data`
+variable.
+
+```bash
+gq https://my-graphql-endpoint/graphql \
+     -q 'mutation AddPing($data: json) { insert_response_time_one(object: {data: $data}) { data } }' \
+     --variablesJSON '{"data":{"destination":"example.com","rtt_avg":96.19}}'
+```
+
+This example assumes a Hasura endpoint with a `response_time` table and a `data`
+column of type `json`. Add any authentication headers your endpoint requires
+using `-H`.
 
 #### Auto-complete
 
