@@ -11,10 +11,11 @@ resources:
     env:
       POSTGRES_USER: gql_test
       POSTGRES_DB: gql_test
+      POSTGRES_PASSWORD: gql_test
   - container: hasura
     image: hasura/graphql-engine:latest
     env:
-      HASURA_GRAPHQL_DATABASE_URL: postgres://gql_test:@postgres:5432/gql_test
+      HASURA_GRAPHQL_DATABASE_URL: postgres://gql_test:gql_test@postgres:5432/gql_test
       HASURA_GRAPHQL_ACCESS_KEY: verysecretaccesskey
 
 services:
@@ -31,8 +32,10 @@ container: nodejs
 
 steps:
 - script: |
+    set -e
     export GRAPHQURL_TEST_GRAPHQL_ENGINE_URL=http://hasura:8080
     export GRAPHQURL_TEST_X_HASURA_ACCESS_KEY=verysecretaccesskey
     npm install
+    curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 2 --max-time 3 "$GRAPHQURL_TEST_GRAPHQL_ENGINE_URL/healthz"
     npm test
     
